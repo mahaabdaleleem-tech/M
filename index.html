@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Picnic Parcel — Happy Birthday Adeel!</title>
+    <meta
+      name="description"
+      content="A cozy cottagecore and scrapbook interactive birthday gift for Adeel from Maha, featuring mementos, a keepsake letter, and a curated vinyl playlist."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sage-50: #eff4ed;
+        --sage-100: #dde8d9;
+        --sage-200: #c6d7c1;
+        --sage-300: #9eb998;
+        --cream-50: #fffdf8;
+        --cream-100: #faf4e8;
+        --cream-200: #efe4d0;
+        --kraft-100: #d9b692;
+        --kraft-200: #c4976c;
+        --kraft-300: #a6774d;
+        --kraft-400: #875d38;
+        --burgundy-600: #78192b;
+        --burgundy-700: #5c1220;
+        --ink-900: #1b1817;
+        --ink-700: #3d3633;
+        --ink-500: #6e635d;
+        --border-muted: #d8cdbf;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        color: var(--ink-900);
+        background-color: var(--sage-100);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: #e6efe2;
+        background-image:
+          linear-gradient(90deg, rgba(145, 176, 139, 0.28) 50%, transparent 50%),
+          linear-gradient(rgba(145, 176, 139, 0.28) 50%, transparent 50%);
+        background-size: 40px 40px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+      }
+
+      .font-pixel {
+        font-family: 'Pixelify Sans', 'Courier New', monospace;
+      }
+
+      .font-mono-tabular {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Texture & Pattern Helpers */
+      .bg-picnic-frame {
+        background-color: #efe3cf;
+        background-image:
+          linear-gradient(90deg, rgba(166, 119, 77, 0.18) 50%, transparent 50%),
+          linear-gradient(rgba(166, 119, 77, 0.18) 50%, transparent 50%);
+        background-size: 28px 28px;
+      }
+
+      .bg-burgundy-check {
+        background-color: #faf4e8;
+        background-image:
+          linear-gradient(45deg, #78192b 25%, transparent 25%),
+          linear-gradient(-45deg, #78192b 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #78192b 75%),
+          linear-gradient(-45deg, transparent 75%, #78192b 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      }
+
+      .bg-kraft-paper {
+        background-color: #c79a70;
+        background-image:
+          radial-gradient(rgba(27, 24, 23, 0.05) 1px, transparent 0),
+          radial-gradient(rgba(255, 253, 248, 0.1) 1px, transparent 0);
+        background-size: 18px 18px;
+        background-position: 0 0, 9px 9px;
+      }
+
+      .retro-card {
+        box-shadow: 5px 5px 0px #1b1817;
+      }
+
+      .retro-card-burgundy {
+        box-shadow: 5px 5px 0px #78192b;
+      }
+
+      .retro-btn {
+        box-shadow: 3px 3px 0px #1b1817;
+        transition:
+          transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 150ms ease;
+      }
+
+      .retro-btn:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px #1b1817;
+      }
+
+      .retro-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #1b1817;
+      }
+
+      /* Animations */
+      @keyframes floatBox {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+
+      @keyframes burstUp {
+        0% { opacity: 0; transform: translate(-50%, 12px) scale(0.8); }
+        100% { opacity: 1; transform: translate(-50%, -38px) scale(1.05); }
+      }
+
+      @keyframes screenFadeIn {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes spinVinyl {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .animate-screen {
+        animation: screenFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .gift-float {
+        animation: floatBox 3.2s ease-in-out infinite;
+      }
+
+      .gift-opening .gift-float {
+        animation: none;
+        transform: scale(1.04);
+        transition: transform 250ms ease;
+      }
+
+      .gift-opening .gift-lid,
+      .gift-opening .gift-bow {
+        transform: translateY(-26px) rotate(-4deg);
+        transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .gift-burst {
+        display: none;
+      }
+
+      .gift-opening .gift-burst {
+        display: flex;
+        animation: burstUp 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .vinyl-spinning {
+        animation: spinVinyl 4s linear infinite;
+      }
+
+      /* Top Header (3-Zone Contract) */
+      .site-header {
+        background-color: var(--cream-100);
+        border-bottom: 2px solid var(--ink-900);
+      }
+
+      .header-inner {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0.875rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      @media (min-width: 640px) {
+        .header-inner {
+          padding: 0.875rem 2rem;
+        }
+      }
+
+      .brand-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--ink-900);
+        font-size: 1.35rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .brand-btn:hover {
+        color: var(--burgundy-600);
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      .nav-link {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 0 0 2px 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-700);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink-900);
+        border-bottom-color: rgba(27, 24, 23, 0.35);
+      }
+
+      .nav-link.active {
+        color: var(--burgundy-600);
+        font-weight: 600;
+        border-bottom-color: var(--burgundy-600);
+      }
+
+      .btn-primary {
+        background-color: var(--burgundy-600);
+        color: var(--cream-100);
+        border: 2px solid var(--ink-900);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--burgundy-700);
+      }
+
+      .btn-secondary {
+        background-color: var(--cream-50);
+        color: var(--ink-900);
+        border: 2px solid var(--ink-900);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-kraft {
+        background-color: var(--kraft-200);
+        color: var(--ink-900);
+        border: 2px solid var(--ink-900);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      /* Main Stage */
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 1.5rem 0;
+      }
+
+      .container-md {
+        width: 100%;
+        max-width: 56rem;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+
+      .container-lg {
+        width: 100%;
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .container-md,
+        .container-lg {
+          padding: 1.5rem 2rem;
+        }
+      }
+
+      .card-shell {
+        position: relative;
+        background-color: var(--cream-100);
+        border: 2px solid var(--ink-900);
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .card-shell {
+          padding: 2.5rem;
+        }
+      }
+
+      /* Landing Gift Box */
+      .corner-accent {
+        position: absolute;
+        pointer-events: none;
+      }
+      .corner-tl { top: 0.75rem; left: 0.75rem; }
+      .corner-tr { top: 0.75rem; right: 0.75rem; }
+      .corner-bl { bottom: 0.75rem; left: 0.75rem; }
+      .corner-br { bottom: 0.75rem; right: 0.75rem; }
+
+      @media (min-width: 640px) {
+        .corner-tl { top: 1.25rem; left: 1.25rem; }
+        .corner-tr { top: 1.25rem; right: 1.25rem; }
+        .corner-bl { bottom: 1.25rem; left: 1.25rem; }
+        .corner-br { bottom: 1.25rem; right: 1.25rem; }
+      }
+
+      .landing-header {
+        text-align: center;
+        max-width: 36rem;
+        margin: 0 auto 2rem;
+        padding-top: 1rem;
+      }
+
+      .landing-title {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        line-height: 1.12;
+        color: var(--ink-900);
+        text-wrap: balance;
+      }
+
+      .landing-name {
+        color: var(--burgundy-600);
+        text-decoration: underline;
+        text-decoration-color: var(--ink-900);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
+
+      .landing-sub {
+        margin: 0.75rem 0 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--ink-700);
+      }
+
+      .gift-trigger {
+        background: none;
+        border: none;
+        padding: 1rem;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0.75rem auto;
+      }
+
+      .gift-box-wrap {
+        position: relative;
+        width: 13.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .gift-box-wrap {
+          width: 16rem;
+        }
+      }
+
+      .gift-bow {
+        position: relative;
+        z-index: 20;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        margin-bottom: -0.5rem;
+        transition: transform 350ms ease;
+      }
+
+      .bow-loop-left {
+        width: 3.25rem;
+        height: 2.15rem;
+        border: 2px solid var(--ink-900);
+        border-radius: 999px 8px 8px 8px;
+        transform: rotate(-12deg);
+        margin-right: -0.45rem;
+      }
+
+      .bow-knot {
+        width: 1.9rem;
+        height: 1.9rem;
+        background-color: var(--burgundy-600);
+        border: 2px solid var(--ink-900);
+        z-index: 2;
+        flex-shrink: 0;
+      }
+
+      .bow-loop-right {
+        width: 3.25rem;
+        height: 2.15rem;
+        border: 2px solid var(--ink-900);
+        border-radius: 8px 999px 8px 8px;
+        transform: rotate(12deg);
+        margin-left: -0.45rem;
+      }
+
+      .gift-lid {
+        position: relative;
+        z-index: 10;
+        transition: transform 350ms ease;
+      }
+
+      .lid-top {
+        margin: 0 0.25rem;
+        height: 1.25rem;
+        background-color: var(--kraft-100);
+        border: 2px solid var(--ink-900);
+        border-bottom: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .lid-rim {
+        height: 2.4rem;
+        border: 2px solid var(--ink-900);
+        position: relative;
+        box-shadow: 0 3px 0 rgba(27, 24, 23, 0.18);
+      }
+
+      .ribbon-v {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2.75rem;
+        border-left: 2px solid var(--ink-900);
+        border-right: 2px solid var(--ink-900);
+      }
+
+      .gift-body-row {
+        display: flex;
+        margin: 0 0.5rem;
+      }
+
+      .gift-front {
+        position: relative;
+        flex: 1;
+        height: 8.5rem;
+        border: 2px solid var(--ink-900);
+        border-top: none;
+        overflow: hidden;
+      }
+
+      .gift-side {
+        width: 1.4rem;
+        background-color: #9c6e45;
+        border: 2px solid var(--ink-900);
+        border-left: none;
+        border-top: none;
+        position: relative;
+      }
+
+      .ribbon-h {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 1.75rem;
+        background-color: var(--burgundy-600);
+        border-top: 2px solid var(--ink-900);
+        border-bottom: 2px solid var(--ink-900);
+        display: flex;
+        align-items: center;
+      }
+
+      .ribbon-h-stripe {
+        width: 100%;
+        height: 0.375rem;
+        background-color: var(--cream-100);
+      }
+
+      .gift-side-stripe {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 1.75rem;
+        background-color: var(--burgundy-700);
+        border-top: 2px solid var(--ink-900);
+        border-bottom: 2px solid var(--ink-900);
+      }
+
+      .gift-tag {
+        position: absolute;
+        bottom: 0.75rem;
+        right: 0.75rem;
+        background-color: var(--cream-50);
+        border: 2px solid var(--ink-900);
+        padding: 0.125rem 0.5rem;
+        transform: rotate(3deg);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .gift-shadow {
+        margin: 0.5rem 1.25rem 0;
+        height: 0.75rem;
+        background-color: rgba(27, 24, 23, 0.15);
+        border-radius: 999px;
+      }
+
+      /* Hub Screen */
+      .hub-banner-wrap {
+        position: relative;
+        border-bottom: 2px solid var(--ink-900);
+      }
+
+      .hub-banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(250, 244, 232, 0.92), rgba(250, 244, 232, 0.35), transparent);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .hub-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .hub-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .hub-card {
+        background-color: var(--cream-50);
+        border: 2px solid var(--ink-900);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .hub-card-window {
+        position: relative;
+        width: 100%;
+        height: 9.5rem;
+        border: 2px solid var(--ink-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .hub-washi {
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4rem;
+        height: 1rem;
+        border: 1px solid var(--ink-900);
+      }
+
+      .hub-card-icon {
+        transition: transform 200ms ease;
+      }
+
+      .hub-card:hover .hub-card-icon {
+        transform: scale(1.1) rotate(-2deg);
+      }
+
+      /* Top Sub-Screen Action Bar */
+      .sub-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid var(--ink-900);
+      }
+
+      /* Mementos Polaroids */
+      .mementos-intro-box {
+        margin: 2rem 0 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        background-color: #e6efe2;
+        border: 2px solid var(--ink-900);
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .mementos-intro-box {
+          flex-direction: row;
+          text-align: left;
+        }
+      }
+
+      .polaroid-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .polaroid-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .polaroid-card {
+        position: relative;
+        background-color: var(--cream-50);
+        border: 2px solid var(--ink-900);
+        padding: 1.15rem;
+        transition: transform 200ms ease;
+      }
+
+      .polaroid-card:hover {
+        transform: rotate(0deg) !important;
+      }
+
+      .polaroid-tape {
+        position: absolute;
+        top: -0.75rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 6rem;
+        height: 1.25rem;
+        border: 2px solid var(--ink-900);
+        z-index: 5;
+      }
+
+      .polaroid-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background-color: var(--cream-200);
+        border: 2px solid var(--ink-900);
+        overflow: hidden;
+        margin-bottom: 1rem;
+      }
+
+      .polaroid-frame img,
+      .polaroid-frame svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Message Envelope & Letter */
+      .envelope-stage {
+        padding: 2.5rem 0 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .envelope-body {
+        position: relative;
+        width: 18rem;
+        height: 12rem;
+        border: 2px solid var(--ink-900);
+        overflow: hidden;
+        transition: transform 200ms ease;
+      }
+
+      @media (min-width: 640px) {
+        .envelope-body {
+          width: 24rem;
+          height: 14rem;
+        }
+      }
+
+      .envelope-btn:hover .envelope-body {
+        transform: translateY(-6px);
+      }
+
+      .letter-card {
+        margin-top: 2rem;
+        background-color: var(--cream-50);
+        border: 2px solid var(--ink-900);
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .letter-card {
+          padding: 2.5rem;
+        }
+      }
+
+      /* Music View */
+      .music-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .music-layout {
+          grid-template-columns: 5fr 7fr;
+        }
+      }
+
+      .turntable-outer {
+        border: 2px solid var(--ink-900);
+        padding: 1.25rem;
+      }
+
+      .turntable-inner {
+        background-color: var(--cream-100);
+        border: 2px solid var(--ink-900);
+        padding: 1.25rem;
+      }
+
+      .vinyl-stage {
+        position: relative;
+        width: 12.5rem;
+        height: 12.5rem;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @media (min-width: 640px) {
+        .vinyl-stage {
+          width: 14rem;
+          height: 14rem;
+        }
+      }
+
+      .vinyl-disc {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        background-color: var(--ink-900);
+        border: 2px solid var(--ink-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .vinyl-groove-1 {
+        width: 82%;
+        height: 82%;
+        border-radius: 999px;
+        border: 1px solid var(--ink-700);
+      }
+
+      .vinyl-groove-2 {
+        position: absolute;
+        width: 64%;
+        height: 64%;
+        border-radius: 999px;
+        border: 1px solid var(--ink-700);
+      }
+
+      .vinyl-label {
+        position: absolute;
+        width: 5rem;
+        height: 5rem;
+        border-radius: 999px;
+        background-color: var(--burgundy-600);
+        border: 2px solid var(--cream-100);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0.4rem;
+      }
+
+      .tonearm {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.25rem;
+        transform-origin: top right;
+        transition: transform 300ms ease;
+        pointer-events: none;
+      }
+
+      .tonearm.playing {
+        transform: rotate(22deg);
+      }
+
+      .track-item {
+        border: 2px solid var(--ink-900);
+        padding: 1rem;
+        background-color: var(--cream-50);
+      }
+
+      .track-item.active {
+        background-color: #e6efe2;
+      }
+
+      /* Form Controls */
+      .field-input,
+      .field-textarea {
+        width: 100%;
+        background-color: var(--cream-50);
+        border: 2px solid var(--ink-900);
+        padding: 0.5rem 0.65rem;
+        font-size: 0.875rem;
+        color: var(--ink-900);
+      }
+
+      .field-input-sm {
+        background-color: var(--cream-100);
+        border: 1px solid var(--ink-900);
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+        color: var(--ink-900);
+        width: 100%;
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background-color: rgba(27, 24, 23, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 36rem;
+        max-height: 88vh;
+        overflow-y: auto;
+        background-color: var(--cream-100);
+        border: 2px solid var(--ink-900);
+        padding: 1.5rem;
+        position: relative;
+      }
+
+      @media (min-width: 640px) {
+        .modal-panel {
+          padding: 2rem;
+        }
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--cream-100);
+        border-top: 2px solid var(--ink-900);
+        padding: 1rem;
+      }
+
+      .footer-inner {
+        max-width: 72rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          padding: 0 1rem;
+        }
+      }
+
+      .mobile-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 768px) {
+        .mobile-nav {
+          display: none;
+        }
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid rgba(120, 25, 43, 0.45);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="brand-home-btn" class="brand-btn font-pixel">
+          Picnic Parcel
+        </button>
+
+        <nav class="nav-links" aria-label="Gift sections">
+          <button type="button" class="nav-link" data-nav="landing">Gift Box</button>
+          <button type="button" class="nav-link" data-nav="hub">Picnic Hub</button>
+          <button type="button" class="nav-link" data-nav="mementos">Mementos</button>
+          <button type="button" class="nav-link" data-nav="message">Message</button>
+          <button type="button" class="nav-link" data-nav="music">Music</button>
+        </nav>
+
+        <div id="admin-controls" style="display:none; gap:0.5rem; align-items:center;">
+          <button type="button" id="open-customize-btn" class="btn-primary font-pixel retro-btn">
+            Customize
+          </button>
+          <button type="button" id="export-html-btn" class="btn-kraft font-pixel retro-btn" title="Download standalone site with your edits baked in">
+            Save Site File
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-stage"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p id="footer-credit" style="margin: 0; font-size: 0.75rem; color: var(--ink-500);">
+          Packed for ADEEL · From Maha
+        </p>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="mobile-nav">
+            <button type="button" class="nav-link" data-nav="hub" style="font-size: 0.75rem;">Hub</button>
+            <button type="button" class="nav-link" data-nav="mementos" style="font-size: 0.75rem;">Mementos</button>
+            <button type="button" class="nav-link" data-nav="message" style="font-size: 0.75rem;">Message</button>
+            <button type="button" class="nav-link" data-nav="music" style="font-size: 0.75rem;">Music</button>
+          </div>
+
+          <button
+            type="button"
+            id="chime-toggle-btn"
+            class="btn-secondary font-pixel"
+            style="padding: 0.35rem 0.75rem; font-size: 0.75rem;"
+            aria-pressed="true"
+          ></button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="modal-root"></div>
+    <audio id="custom-audio-player"></audio>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = 'picnic_parcel_adeel_v1';
+        const CHIME_KEY = 'picnic_parcel_adeel_chime_v1';
+
+        const DEFAULT_GIFT_DATA = /*__DEFAULT_GIFT_DATA_START__*/ {
+  "recipientName": "Adeel",
+  "senderName": "Maha",
+  "landingSubtext": "Happy birthday ",
+  "hubSubtext": "Wishing u a slow morning, warm sunshine, and the sweetest year ahead😖🌷",
+  "mementosIntro": "Here are some photos and little mementos that remind me of u and the moments we've shared",
+  "mementos": [
+    {
+      "id": "mem-1796723101388",
+      "title": "",
+      "date": "",
+      "caption": "",
+      "imageUrl": "",
+      "presetScene": "cafe",
+      "rotation": 1.5
+    }
+  ],
+  "letterSalutation": "Dearest Adeel,",
+  "letterBody": "Happy birthday! I wanted to make u smth small and cozy that feels like sitting on a picnic blanket in the middle of a quiet afternoon.✨\n\nThank u for being the kind of person who makes ordinary errands feel like mini adventures, who remembers the tiny details, and who always brings warmth into every room.🌷\n\nI hope this new chapter brings u slow mornings with snacks, sunny walks, gentle music, and plenty of reasons to smile. Whenever u need a reminder of how appreciated u are, come back and open this little parcel.😖💕",
+  "letterSignOff": "Officially ur fav human's signature 😝, ",
+  "musicHeader": "THESE SONGS REMIND ME OF YOU",
+  "musicSubtext": "Here lil gay ",
+  "tracks": [
+    {
+      "id": "trk-4",
+      "title": "Paper Lanterns in the Garden",
+      "artist": "Holloway Meadow",
+      "duration": "4:05",
+      "note": "Always makes me think of your laugh and late-night porch conversations",
+      "audioUrl": "",
+      "externalLink": "",
+      "synthPreset": 3
+    }
+  ]
+} /*__DEFAULT_GIFT_DATA_END__*/;
+
+        function cloneDefaults() {
+          return JSON.parse(JSON.stringify(DEFAULT_GIFT_DATA));
+        }
+
+        function loadData() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              return Object.assign(cloneDefaults(), JSON.parse(raw));
+            }
+          } catch (e) {}
+          return cloneDefaults();
+        }
+
+        function saveData() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.giftData));
+          } catch (e) {}
+        }
+
+        function loadChimeSetting() {
+          try {
+            const raw = localStorage.getItem(CHIME_KEY);
+            return raw === null ? true : raw === 'true';
+          } catch (e) {
+            return true;
+          }
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const ADMIN_KEY = 'picnic_parcel_admin_maha_v1';
+        let isAdmin = urlParams.get('edit') === 'maha' || localStorage.getItem(ADMIN_KEY) === 'true';
+        if (urlParams.get('edit') === 'maha') {
+          try { localStorage.setItem(ADMIN_KEY, 'true'); } catch (e) {}
+        }
+
+        const state = {
+          screen: 'landing',
+          chimeEnabled: loadChimeSetting(),
+          giftData: loadData(),
+          mementosEdit: false,
+          lightboxId: null,
+          envelopeOpen: false,
+          letterEdit: false,
+          activeTrackIndex: 0,
+          isPlaying: false,
+          musicEdit: false,
+          trackProgress: 0,
+          customizeOpen: false,
+        };
+
+        function esc(str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        /* ================= Web Audio API Chimes & Music Box Synth ================= */
+        let audioCtx = null;
+        function getCtx() {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        }
+
+        function playChime(type) {
+          if (!state.chimeEnabled) return;
+          const ctx = getCtx();
+          if (!ctx) return;
+          const seqs = {
+            click: [587.33, 783.99],
+            card: [523.25, 659.25, 783.99],
+            envelope: [440, 554.37, 659.25, 880],
+            open: [523.25, 659.25, 783.99, 1046.5],
+          };
+          const notes = seqs[type] || seqs.click;
+          const now = ctx.currentTime;
+          notes.forEach(function (freq, idx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.075;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.45);
+          });
+        }
+
+        const TRACK_MELODIES = [
+          [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46],
+          [587.33, 739.99, 880, 739.99, 659.25, 783.99, 987.77, 783.99],
+          [440, 523.25, 659.25, 523.25, 392, 493.88, 587.33, 493.88],
+          [493.88, 659.25, 739.99, 659.25, 554.37, 659.25, 880, 739.99],
+        ];
+
+        let synthTimer = null;
+        let synthStep = 0;
+
+        function stopAudioPlayback() {
+          if (synthTimer !== null) {
+            clearInterval(synthTimer);
+            synthTimer = null;
+          }
+          const audioEl = document.getElementById('custom-audio-player');
+          if (audioEl) {
+            audioEl.pause();
+          }
+        }
+
+        function syncMusicPlayback() {
+          stopAudioPlayback();
+          const track = state.giftData.tracks[state.activeTrackIndex];
+          if (!state.isPlaying || !track) return;
+
+          if (track.audioUrl) {
+            const audioEl = document.getElementById('custom-audio-player');
+            audioEl.src = track.audioUrl;
+            audioEl.play().catch(function () {
+              state.isPlaying = false;
+              render();
+            });
+          } else {
+            const melody = TRACK_MELODIES[track.synthPreset % TRACK_MELODIES.length];
+            synthStep = 0;
+            const playNote = function () {
+              const ctx = getCtx();
+              if (ctx) {
+                const freq = melody[synthStep % melody.length];
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.6);
+              }
+              state.trackProgress = ((synthStep % 16) + 1) / 16;
+              const bar = document.getElementById('player-progress-fill');
+              if (bar) {
+                bar.style.width = Math.max(4, Math.round(state.trackProgress * 100)) + '%';
+              }
+              synthStep += 1;
+            };
+            playNote();
+            synthTimer = setInterval(playNote, 520);
+          }
+        }
+
+        const audioPlayer = document.getElementById('custom-audio-player');
+        audioPlayer.addEventListener('timeupdate', function () {
+          if (audioPlayer.duration) {
+            state.trackProgress = audioPlayer.currentTime / audioPlayer.duration;
+            const bar = document.getElementById('player-progress-fill');
+            if (bar) {
+              bar.style.width = Math.max(4, Math.round(state.trackProgress * 100)) + '%';
+            }
+          }
+        });
+        audioPlayer.addEventListener('ended', function () {
+          state.activeTrackIndex = (state.activeTrackIndex + 1) % state.giftData.tracks.length;
+          state.trackProgress = 0;
+          syncMusicPlayback();
+          render();
+        });
+
+        /* ================= Inline Pixel-Art & UI SVG Icons ================= */
+        const SVG = {
+          strawberry: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="2" fill="#1B1817"/><rect x="4" y="2" width="3" height="2" fill="#6F9467"/><rect x="9" y="2" width="3" height="2" fill="#6F9467"/><rect x="6" y="3" width="4" height="1" fill="#4E7047"/><rect x="4" y="4" width="8" height="1" fill="#1B1817"/><rect x="3" y="5" width="10" height="4" fill="#1B1817"/><rect x="4" y="9" width="8" height="3" fill="#1B1817"/><rect x="5" y="12" width="6" height="2" fill="#1B1817"/><rect x="7" y="14" width="2" height="1" fill="#1B1817"/><rect x="4" y="5" width="8" height="4" fill="#8E1E32"/><rect x="5" y="9" width="6" height="3" fill="#8E1E32"/><rect x="6" y="12" width="4" height="1" fill="#78192B"/><rect x="7" y="13" width="2" height="1" fill="#78192B"/><rect x="5" y="6" width="1" height="1" fill="#FAF4E8"/><rect x="9" y="6" width="1" height="1" fill="#FAF4E8"/><rect x="7" y="8" width="1" height="1" fill="#FAF4E8"/><rect x="10" y="9" width="1" height="1" fill="#FAF4E8"/><rect x="6" y="10" width="1" height="1" fill="#FAF4E8"/></svg>';
+          },
+          cherries: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="2" width="3" height="1" fill="#4E7047"/><rect x="6" y="3" width="1" height="3" fill="#6F9467"/><rect x="9" y="3" width="1" height="2" fill="#6F9467"/><rect x="5" y="6" width="1" height="3" fill="#6F9467"/><rect x="10" y="5" width="1" height="4" fill="#6F9467"/><rect x="10" y="2" width="2" height="2" fill="#6F9467"/><rect x="3" y="9" width="4" height="1" fill="#1B1817"/><rect x="2" y="10" width="6" height="3" fill="#1B1817"/><rect x="3" y="13" width="4" height="1" fill="#1B1817"/><rect x="3" y="10" width="4" height="3" fill="#78192B"/><rect x="3" y="10" width="1" height="1" fill="#FAF4E8"/><rect x="9" y="9" width="4" height="1" fill="#1B1817"/><rect x="8" y="10" width="6" height="3" fill="#1B1817"/><rect x="9" y="13" width="4" height="1" fill="#1B1817"/><rect x="9" y="10" width="4" height="3" fill="#8E1E32"/><rect x="10" y="10" width="1" height="1" fill="#FAF4E8"/></svg>';
+          },
+          mushroom: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="2" width="6" height="1" fill="#1B1817"/><rect x="3" y="3" width="10" height="2" fill="#1B1817"/><rect x="2" y="5" width="12" height="4" fill="#1B1817"/><rect x="5" y="3" width="6" height="1" fill="#8E1E32"/><rect x="3" y="4" width="10" height="4" fill="#8E1E32"/><rect x="3" y="8" width="10" height="1" fill="#78192B"/><rect x="4" y="5" width="2" height="2" fill="#FAF4E8"/><rect x="8" y="4" width="2" height="2" fill="#FAF4E8"/><rect x="10" y="6" width="2" height="2" fill="#FAF4E8"/><rect x="5" y="9" width="6" height="5" fill="#1B1817"/><rect x="6" y="9" width="4" height="4" fill="#FAF4E8"/><rect x="6" y="12" width="4" height="1" fill="#EFE4D0"/></svg>';
+          },
+          flower: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="9" width="2" height="6" fill="#4E7047"/><rect x="5" y="11" width="2" height="2" fill="#6F9467"/><rect x="9" y="12" width="2" height="2" fill="#6F9467"/><rect x="6" y="2" width="4" height="2" fill="#1B1817"/><rect x="3" y="4" width="10" height="5" fill="#1B1817"/><rect x="6" y="9" width="4" height="1" fill="#1B1817"/><rect x="6" y="3" width="4" height="6" fill="#FFFDF8"/><rect x="4" y="5" width="8" height="3" fill="#FFFDF8"/><rect x="7" y="5" width="2" height="3" fill="#D99B26"/><rect x="6" y="6" width="4" height="1" fill="#D99B26"/></svg>';
+          },
+          pie: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="7" width="12" height="1" fill="#1B1817"/><rect x="1" y="8" width="14" height="3" fill="#1B1817"/><rect x="2" y="11" width="12" height="2" fill="#1B1817"/><rect x="3" y="13" width="10" height="1" fill="#1B1817"/><rect x="3" y="6" width="10" height="2" fill="#78192B"/><rect x="4" y="5" width="2" height="3" fill="#D9B692"/><rect x="7" y="5" width="2" height="3" fill="#D9B692"/><rect x="10" y="5" width="2" height="3" fill="#D9B692"/><rect x="3" y="6" width="10" height="1" fill="#C4976C"/><rect x="2" y="8" width="12" height="2" fill="#C4976C"/><rect x="3" y="10" width="10" height="2" fill="#FAF4E8"/><rect x="4" y="12" width="8" height="1" fill="#D8CDBF"/></svg>';
+          },
+          coffee: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="2" width="1" height="2" fill="#9EB998"/><rect x="8" y="1" width="1" height="2" fill="#9EB998"/><rect x="10" y="2" width="1" height="2" fill="#9EB998"/><rect x="3" y="5" width="8" height="9" fill="#1B1817"/><rect x="11" y="7" width="3" height="4" fill="#1B1817"/><rect x="11" y="8" width="2" height="2" fill="#FAF4E8"/><rect x="4" y="6" width="6" height="7" fill="#FFFDF8"/><rect x="4" y="6" width="6" height="1" fill="#875D38"/><rect x="6" y="9" width="2" height="2" fill="#78192B"/></svg>';
+          },
+          basket: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 18 18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="2" width="6" height="1" fill="#1B1817"/><rect x="5" y="3" width="1" height="4" fill="#1B1817"/><rect x="12" y="3" width="1" height="4" fill="#1B1817"/><rect x="6" y="3" width="6" height="1" fill="#A6774D"/><rect x="2" y="7" width="14" height="2" fill="#1B1817"/><rect x="3" y="7" width="12" height="2" fill="#FAF4E8"/><rect x="3" y="7" width="2" height="2" fill="#78192B"/><rect x="7" y="7" width="2" height="2" fill="#78192B"/><rect x="11" y="7" width="2" height="2" fill="#78192B"/><rect x="2" y="9" width="14" height="7" fill="#1B1817"/><rect x="3" y="9" width="12" height="6" fill="#C4976C"/><rect x="4" y="10" width="2" height="4" fill="#A6774D"/><rect x="8" y="10" width="2" height="4" fill="#A6774D"/><rect x="12" y="10" width="2" height="4" fill="#A6774D"/></svg>';
+          },
+          camera: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="3" height="2" fill="#1B1817"/><rect x="12" y="3" width="4" height="3" fill="#1B1817"/><rect x="13" y="4" width="2" height="1" fill="#FAF4E8"/><rect x="2" y="6" width="16" height="11" fill="#1B1817"/><rect x="3" y="7" width="14" height="3" fill="#FAF4E8"/><rect x="3" y="10" width="14" height="6" fill="#2A2523"/><rect x="4" y="8" width="2" height="1" fill="#8E1E32"/><rect x="7" y="8" width="6" height="7" fill="#1B1817"/><rect x="8" y="9" width="4" height="5" fill="#C4976C"/><rect x="9" y="10" width="2" height="3" fill="#1B1817"/><rect x="9" y="10" width="1" height="1" fill="#FAF4E8"/></svg>';
+          },
+          envelope: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="5" width="16" height="11" fill="#1B1817"/><rect x="3" y="6" width="14" height="9" fill="#C79A70"/><rect x="3" y="6" width="2" height="1" fill="#875D38"/><rect x="15" y="6" width="2" height="1" fill="#875D38"/><rect x="5" y="7" width="2" height="1" fill="#875D38"/><rect x="13" y="7" width="2" height="1" fill="#875D38"/><rect x="7" y="8" width="2" height="1" fill="#875D38"/><rect x="11" y="8" width="2" height="1" fill="#875D38"/><rect x="8" y="9" width="4" height="4" fill="#1B1817"/><rect x="9" y="10" width="2" height="2" fill="#8E1E32"/></svg>';
+          },
+          vinyl: function (size) {
+            return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="16" height="13" fill="#1B1817"/><rect x="3" y="5" width="14" height="11" fill="#C4976C"/><rect x="4" y="6" width="9" height="9" fill="#1B1817"/><rect x="5" y="7" width="7" height="7" fill="#2A2523"/><rect x="7" y="9" width="3" height="3" fill="#8E1E32"/><rect x="8" y="10" width="1" height="1" fill="#FAF4E8"/><rect x="14" y="6" width="2" height="2" fill="#FAF4E8"/><rect x="14" y="8" width="1" height="5" fill="#1B1817"/><rect x="13" y="13" width="2" height="1" fill="#8E1E32"/></svg>';
+          },
+          meadowBanner: function () {
+            return '<svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" style="width:100%;height:185px;display:block;" aria-hidden="true"><rect width="800" height="180" fill="#EFF5EC"/><g fill="#FFFDF8"><rect x="70" y="26" width="68" height="18" rx="4"/><rect x="88" y="16" width="36" height="16" rx="4"/><rect x="590" y="32" width="84" height="20" rx="4"/><rect x="615" y="20" width="40" height="16" rx="4"/></g><path d="M0 120 Q160 65 360 110 T800 95 L800 180 L0 180 Z" fill="#C6D7C1"/><path d="M0 135 Q240 95 480 128 T800 118 L800 180 L0 180 Z" fill="#A6C19F"/><polygon points="270,180 330,122 470,122 530,180" fill="#FAF4E8" stroke="#1B1817" stroke-width="3"/><polygon points="315,180 358,122 390,122 365,180" fill="#78192B" opacity="0.85"/><polygon points="415,180 432,122 456,122 465,180" fill="#78192B" opacity="0.85"/><circle cx="120" cy="144" r="5" fill="#FFFDF8"/><circle cx="120" cy="144" r="2" fill="#D99B26"/><circle cx="165" cy="156" r="4" fill="#FFFDF8"/><circle cx="165" cy="156" r="1.5" fill="#D99B26"/><circle cx="630" cy="148" r="5" fill="#FFFDF8"/><circle cx="630" cy="148" r="2" fill="#D99B26"/><circle cx="685" cy="136" r="4" fill="#FFFDF8"/><circle cx="685" cy="136" r="1.5" fill="#D99B26"/><rect x="378" y="106" width="44" height="24" rx="2" fill="#C4976C" stroke="#1B1817" stroke-width="2.5"/><path d="M388 106 Q400 88 412 106" fill="none" stroke="#1B1817" stroke-width="2.5"/><rect x="378" y="112" width="44" height="5" fill="#78192B"/></svg>';
+          },
+          polaroidScene: function (scene) {
+            if (scene === 'picnic') {
+              return '<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#E4EFE0"/><path d="M0 120 Q120 85 240 120 L240 200 L0 200 Z" fill="#9DB996"/><polygon points="35,200 75,125 165,125 205,200" fill="#FAF4E8" stroke="#1B1817" stroke-width="3"/><line x1="90" y1="125" x2="72" y2="200" stroke="#78192B" stroke-width="14" opacity="0.85"/><line x1="150" y1="125" x2="168" y2="200" stroke="#78192B" stroke-width="14" opacity="0.85"/><rect x="92" y="112" width="56" height="32" fill="#C4976C" stroke="#1B1817" stroke-width="3"/><path d="M104 112 Q120 86 136 112" fill="none" stroke="#1B1817" stroke-width="3"/><circle cx="72" cy="158" r="8" fill="#8E1E32" stroke="#1B1817" stroke-width="2"/><circle cx="164" cy="166" r="7" fill="#8E1E32" stroke="#1B1817" stroke-width="2"/><circle cx="185" cy="52" r="18" fill="#F2D07B" opacity="0.9"/></svg>';
+            }
+            if (scene === 'cafe') {
+              return '<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#F6EDE0"/><rect x="0" y="130" width="240" height="70" fill="#C4976C"/><line x1="0" y1="130" x2="240" y2="130" stroke="#1B1817" stroke-width="3"/><rect x="28" y="20" width="184" height="90" fill="#DCE8D9" stroke="#1B1817" stroke-width="3"/><line x1="120" y1="20" x2="120" y2="110" stroke="#1B1817" stroke-width="3"/><ellipse cx="145" cy="158" rx="44" ry="16" fill="#FFFDF8" stroke="#1B1817" stroke-width="3"/><path d="M120 156 L148 136 L170 156 Z" fill="#78192B" stroke="#1B1817" stroke-width="2.5"/><rect x="52" y="128" width="38" height="36" rx="4" fill="#FFFDF8" stroke="#1B1817" stroke-width="3"/><path d="M90 136 Q104 136 104 146 Q104 156 90 156" fill="none" stroke="#1B1817" stroke-width="3"/><ellipse cx="71" cy="128" rx="19" ry="5" fill="#875D38" stroke="#1B1817" stroke-width="2"/></svg>';
+            }
+            if (scene === 'sunset') {
+              return '<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#F4DFC8"/><rect width="240" height="110" fill="#E8C6B0"/><circle cx="120" cy="108" r="34" fill="#8E1E32" opacity="0.85"/><path d="M0 125 Q80 95 160 120 T240 112 L240 200 L0 200 Z" fill="#7A9874"/><path d="M95 200 L114 126 L128 126 L152 200 Z" fill="#EFE4D0"/><circle cx="52" cy="155" r="5" fill="#FFFDF8"/><circle cx="192" cy="162" r="5" fill="#FFFDF8"/></svg>';
+            }
+            return '<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#E5EFE2"/><rect x="0" y="140" width="240" height="60" fill="#8FA98E"/><polygon points="48,146 60,180 92,180 104,146" fill="#B87A56" stroke="#1B1817" stroke-width="3"/><circle cx="76" cy="112" r="24" fill="#6F9467" stroke="#1B1817" stroke-width="3"/><circle cx="62" cy="106" r="6" fill="#8E1E32"/><circle cx="88" cy="118" r="6" fill="#FFFDF8"/><rect x="150" y="144" width="20" height="34" fill="#FAF4E8" stroke="#1B1817" stroke-width="3"/><path d="M132 146 Q160 108 188 146 Z" fill="#78192B" stroke="#1B1817" stroke-width="3"/><circle cx="152" cy="134" r="4" fill="#FAF4E8"/><circle cx="168" cy="136" r="3" fill="#FAF4E8"/></svg>';
+          },
+          icon: function (name) {
+            const icons = {
+              arrowLeft: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+              edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+              check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+              plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+              trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+              upload: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
+              x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+              mail: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+              play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+              pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+              prev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>',
+              next: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>',
+              volumeOn: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#78192B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+              volumeOff: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E635D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
+              download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+              reset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+              external: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+            };
+            return icons[name] || '';
+          },
+        };
+
+        /* ================= Navigation Helper ================= */
+        function goTo(screen, chimeType) {
+          if (chimeType) playChime(chimeType);
+          state.screen = screen;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        }
+
+        /* ================= Screen Renderers ================= */
+        function renderLanding() {
+          const d = state.giftData;
+          return (
+            '<section class="container-md animate-screen">' +
+            '  <div class="card-shell retro-card" style="overflow:hidden;">' +
+            '    <div class="corner-accent corner-tl">' + SVG.strawberry(36) + '</div>' +
+            '    <div class="corner-accent corner-tr">' + SVG.cherries(36) + '</div>' +
+            '    <div class="corner-accent corner-bl">' + SVG.mushroom(36) + '</div>' +
+            '    <div class="corner-accent corner-br">' + SVG.basket(40) + '</div>' +
+            '    <div class="landing-header">' +
+            '      <h1 class="landing-title font-pixel">HAPPIEST BIRTHDAY <span class="landing-name">' + esc(d.recipientName.toUpperCase()) + '</span>!</h1>' +
+            '      <p class="landing-sub">' + esc(d.landingSubtext) + '</p>' +
+            '    </div>' +
+            '    <div style="display:flex; justify-content:center;">' +
+            '      <button type="button" id="open-gift-box-btn" class="gift-trigger" aria-label="Open your birthday gift">' +
+            '        <div class="gift-box-wrap">' +
+            '          <div class="gift-burst" style="position:absolute; top:-1.5rem; left:50%; gap:1rem; z-index:30; pointer-events:none;">' +
+                         SVG.flower(30) + SVG.strawberry(30) + SVG.flower(30) +
+            '          </div>' +
+            '          <div class="gift-float">' +
+            '            <div class="gift-bow">' +
+            '              <div class="bow-loop-left bg-burgundy-check"></div>' +
+            '              <div class="bow-knot"></div>' +
+            '              <div class="bow-loop-right bg-burgundy-check"></div>' +
+            '            </div>' +
+            '            <div class="gift-lid">' +
+            '              <div class="lid-top"><div class="ribbon-v bg-burgundy-check"></div></div>' +
+            '              <div class="lid-rim bg-kraft-paper"><div class="ribbon-v bg-burgundy-check"></div></div>' +
+            '            </div>' +
+            '            <div class="gift-body-row">' +
+            '              <div class="gift-front bg-kraft-paper">' +
+            '                <div class="ribbon-v bg-burgundy-check"></div>' +
+            '                <div class="ribbon-h"><div class="ribbon-h-stripe"></div></div>' +
+            '                <div class="gift-tag font-pixel">FOR YOU</div>' +
+            '              </div>' +
+            '              <div class="gift-side"><div class="gift-side-stripe"></div></div>' +
+            '            </div>' +
+            '            <div class="gift-shadow"></div>' +
+            '          </div>' +
+            '        </div>' +
+            '        <span class="btn-primary font-pixel retro-btn" style="margin-top:1.25rem; padding:0.65rem 1.35rem; font-size:0.95rem; letter-spacing:0.04em;">CLICK TO OPEN YOUR GIFT</span>' +
+            '      </button>' +
+            '    </div>' +
+            '    <div style="margin-top:1rem; display:flex; align-items:center; justify-content:center; gap:1rem;">' +
+                   SVG.flower(24) +
+            '      <span class="font-mono-tabular" style="font-size:0.75rem; color:var(--ink-500);">hand-packed picnic edition</span>' +
+                   SVG.flower(24) +
+            '    </div>' +
+            '  </div>' +
+            '</section>'
+          );
+        }
+
+        function renderHub() {
+          const d = state.giftData;
+          const cards = [
+            { id: 'mementos', title: 'MEMENTOS', sub: 'Photos & shared memories', icon: SVG.camera(72), bg: '#e6efe2', corner: SVG.strawberry(24) },
+            { id: 'message', title: 'MESSAGE', sub: 'A sealed birthday letter', icon: SVG.envelope(72), bg: '#f4e6d4', corner: SVG.cherries(24) },
+            { id: 'music', title: 'MUSIC', sub: 'Songs that remind me of you', icon: SVG.vinyl(72), bg: '#f3e2e4', corner: SVG.strawberry(24) },
+          ];
+          return (
+            '<section class="container-lg animate-screen">' +
+            '  <div class="retro-card" style="background:var(--cream-100); border:2px solid var(--ink-900); overflow:hidden;">' +
+            '    <div class="hub-banner-wrap">' +
+                   SVG.meadowBanner() +
+            '      <div class="hub-banner-overlay">' +
+            '        <h1 class="font-pixel" style="margin:0; font-size:clamp(1.85rem,4.5vw,2.9rem); font-weight:700; color:var(--ink-900);">HAPPY BIRTHDAY, <span style="color:var(--burgundy-600);">' + esc(d.recipientName.toUpperCase()) + '</span>!</h1>' +
+            '        <p style="margin:0.35rem 0 0; font-size:0.95rem; color:var(--ink-700); max-width:36rem;">' + esc(d.hubSubtext) + '</p>' +
+            '      </div>' +
+            '    </div>' +
+            '    <div style="padding:1.75rem 1.5rem 2.25rem;">' +
+            '      <div style="text-align:center; margin-bottom:2rem;">' +
+            '        <p class="font-pixel" style="margin:0; font-size:1.35rem; font-weight:700; letter-spacing:0.03em;">CLICK ONE OF MY GIFTS FOR YOU</p>' +
+            '        <div style="margin:0.5rem auto 0; width:6rem; height:4px; background:var(--burgundy-600);"></div>' +
+            '      </div>' +
+            '      <div class="hub-grid">' +
+            cards
+              .map(function (c) {
+                return (
+                  '<button type="button" class="hub-card retro-btn" data-open-gift="' + c.id + '">' +
+                  '  <div class="hub-card-window" style="background:' + c.bg + ';">' +
+                  '    <div class="hub-washi bg-burgundy-check"></div>' +
+                  '    <div class="hub-card-icon">' + c.icon + '</div>' +
+                  '    <div style="position:absolute; bottom:0.5rem; right:0.5rem;">' + c.corner + '</div>' +
+                  '  </div>' +
+                  '  <h2 class="font-pixel" style="margin:0; font-size:1.5rem; font-weight:700; color:var(--ink-900);">' + c.title + '</h2>' +
+                  '  <p style="margin:0.35rem 0 0; font-size:0.875rem; color:var(--ink-500);">' + c.sub + '</p>' +
+                  '  <span class="font-pixel" style="margin-top:1rem; font-size:0.875rem; font-weight:700; color:var(--burgundy-600); border-bottom:2px solid var(--burgundy-600);">Open Gift →</span>' +
+                  '</button>'
+                );
+              })
+              .join('') +
+            '      </div>' +
+            '      <div style="margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--border-muted); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">' +
+            '        <button type="button" id="rewrap-gift-btn" style="background:none; border:none; padding:0; font-size:0.875rem; font-weight:500; color:var(--ink-700); text-decoration:underline; text-underline-offset:4px; cursor:pointer;">← Re-wrap Gift Box</button>' +
+            '        <span class="font-mono-tabular" style="font-size:0.75rem; color:var(--ink-500);">3 keepsakes inside</span>' +
+            '      </div>' +
+            '    </div>' +
+            '  </div>' +
+            '</section>'
+          );
+        }
+
+        function renderMementos() {
+          const d = state.giftData;
+          const edit = state.mementosEdit;
+          return (
+            '<section class="container-lg animate-screen">' +
+            '  <div class="card-shell retro-card">' +
+            '    <div class="sub-topbar">' +
+            '      <button type="button" class="btn-secondary font-pixel retro-btn" data-back-hub>' + SVG.icon('arrowLeft') + ' Back</button>' +
+            '      <button type="button" id="toggle-mementos-edit" style="display:none;" data-admin-only class="' + (edit ? 'btn-primary' : 'btn-secondary') + ' font-pixel retro-btn">' +
+                     (edit ? SVG.icon('check') + ' Done Editing' : SVG.icon('edit') + ' Edit Photos') +
+            '      </button>' +
+            '    </div>' +
+            '    <div class="mementos-intro-box">' +
+            '      <div class="retro-card-burgundy" style="background:var(--cream-50); border:2px solid var(--ink-900); padding:0.75rem; flex-shrink:0;">' +
+                     SVG.camera(72) +
+            '      </div>' +
+            '      <div style="flex:1; width:100%;">' +
+            '        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem; justify-content:flex-start;">' +
+            '          <h1 class="font-pixel" style="margin:0; font-size:2rem; font-weight:700;">MEMENTOS</h1>' +
+                       SVG.strawberry(24) +
+            '        </div>' +
+                     (edit
+                       ? '<textarea id="mementos-intro-input" class="field-textarea" rows="2">' + esc(d.mementosIntro) + '</textarea>'
+                       : '<p style="margin:0; font-size:0.95rem; color:var(--ink-700); line-height:1.6;">' + esc(d.mementosIntro) + '</p>') +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="polaroid-grid">' +
+            d.mementos
+              .map(function (item, idx) {
+                const rot = edit ? 0 : item.rotation;
+                const mediaHtml = item.imageUrl
+                  ? '<img src="' + esc(item.imageUrl) + '" alt="' + esc(item.title) + '" ' + (!edit ? 'data-lightbox="' + item.id + '" style="cursor:zoom-in;"' : '') + ' />'
+                  : '<button type="button" ' + (!edit ? 'data-lightbox="' + item.id + '"' : '') + ' style="width:100%;height:100%;border:none;padding:0;background:none;cursor:zoom-in;display:block;" aria-label="View ' + esc(item.title) + '">' + SVG.polaroidScene(item.presetScene) + '</button>';
+
+                return (
+                  '<article class="polaroid-card retro-card" style="transform:rotate(' + rot + 'deg);">' +
+                  '  <div class="polaroid-tape bg-burgundy-check"></div>' +
+                  '  <div class="polaroid-frame">' + mediaHtml + '</div>' +
+                     (edit
+                       ? '<div style="display:flex; flex-direction:column; gap:0.6rem;">' +
+                         '  <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.5rem;">' +
+                         '    <input type="text" class="field-input-sm" data-mem-id="' + item.id + '" data-mem-field="title" value="' + esc(item.title) + '" placeholder="Photo title" />' +
+                         '    <input type="text" class="field-input-sm font-mono-tabular" data-mem-id="' + item.id + '" data-mem-field="date" value="' + esc(item.date) + '" placeholder="Date" />' +
+                         '  </div>' +
+                         '  <textarea rows="2" class="field-input-sm" data-mem-id="' + item.id + '" data-mem-field="caption" placeholder="Memory caption...">' + esc(item.caption) + '</textarea>' +
+                         '  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">' +
+                         '    <label style="display:inline-flex; align-items:center; gap:0.35rem; background:#e6efe2; border:1px solid var(--ink-900); padding:0.35rem 0.65rem; font-size:0.75rem; font-weight:600; cursor:pointer;">' +
+                                SVG.icon('upload') +
+                         '      Upload Photo' +
+                         '      <input type="file" accept="image/*" style="display:none;" data-mem-upload="' + item.id + '" />' +
+                         '    </label>' +
+                         '    <input type="url" class="field-input-sm" style="flex:1; min-width:130px;" data-mem-id="' + item.id + '" data-mem-field="imageUrl" value="' + esc(item.imageUrl || '') + '" placeholder="Or paste image URL..." />' +
+                              (d.mementos.length > 1
+                                ? '<button type="button" data-mem-delete="' + item.id + '" aria-label="Remove memory" style="padding:0.35rem; border:1px solid var(--ink-900); background:var(--cream-50); color:var(--burgundy-600); cursor:pointer;">' + SVG.icon('trash') + '</button>'
+                                : '') +
+                         '  </div>' +
+                         '</div>'
+                       : '<div>' +
+                         '  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:0.75rem;">' +
+                         '    <h2 class="font-pixel" style="margin:0; font-size:1.25rem; font-weight:700;">' + esc(item.title) + '</h2>' +
+                         '    <span class="font-mono-tabular" style="font-size:0.75rem; color:var(--burgundy-600); flex-shrink:0;">#' + String(idx + 1).padStart(2, '0') + ' · ' + esc(item.date) + '</span>' +
+                         '  </div>' +
+                         '  <p style="margin:0.5rem 0 0; font-size:0.875rem; color:var(--ink-700); line-height:1.55;">' + esc(item.caption) + '</p>' +
+                         '</div>') +
+                  '</article>'
+                );
+              })
+              .join('') +
+            '    </div>' +
+            '    <div style="margin-top:2.25rem; padding-top:1.5rem; border-top:1px solid var(--border-muted); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">' +
+            '      <button type="button" id="add-memento-btn" style="display:none;" data-admin-only class="btn-kraft font-pixel retro-btn">' + SVG.icon('plus') + ' Add Memory Card</button>' +
+            '      <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; color:var(--ink-500);">' +
+                     SVG.flower(20) + '<span>Click any polaroid to inspect closer</span>' +
+            '      </div>' +
+            '    </div>' +
+            '  </div>' +
+            '</section>'
+          );
+        }
+
+        function renderMessage() {
+          const d = state.giftData;
+          const open = state.envelopeOpen;
+          const edit = state.letterEdit;
+          return (
+            '<section class="container-md animate-screen">' +
+            '  <div class="card-shell bg-picnic-frame retro-card">' +
+            '    <div class="sub-topbar">' +
+            '      <button type="button" class="btn-secondary font-pixel retro-btn" data-back-hub>' + SVG.icon('arrowLeft') + ' Back</button>' +
+                   (open
+                     ? '<div style="display:flex; align-items:center; gap:0.75rem;">' +
+                       '  <button type="button" id="seal-envelope-btn" class="btn-secondary font-pixel retro-btn">' + SVG.icon('mail') + ' Seal Envelope</button>' +
+                       '  <button type="button" id="toggle-letter-edit" style="display:none;" data-admin-only class="' + (edit ? 'btn-primary' : 'btn-secondary') + ' font-pixel retro-btn">' +
+                            (edit ? SVG.icon('check') + ' Save Letter' : SVG.icon('edit') + ' Edit Letter') +
+                       '  </button>' +
+                       '</div>'
+                     : '') +
+            '    </div>' +
+                 (!open
+                   ? '<div class="envelope-stage">' +
+                     '  <p class="font-pixel" style="margin:0 0 1.5rem; font-size:1.4rem; font-weight:700;">A LETTER FOR ' + esc(d.recipientName.toUpperCase()) + '</p>' +
+                     '  <button type="button" id="open-envelope-btn" class="envelope-btn" style="background:none; border:none; padding:0.5rem; cursor:pointer;" aria-label="Open birthday envelope">' +
+                     '    <div class="envelope-body bg-kraft-paper retro-card">' +
+                     '      <svg viewBox="0 0 384 140" preserveAspectRatio="none" style="position:absolute; top:0; left:0; width:100%; height:7.5rem; pointer-events:none;" aria-hidden="true">' +
+                     '        <polygon points="0,0 384,0 192,126" fill="#B48458" stroke="#1B1817" stroke-width="3"/>' +
+                     '      </svg>' +
+                     '      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:flex; align-items:center; z-index:5;">' +
+                     '        <div class="bg-burgundy-check" style="width:2rem; height:1.5rem; border:2px solid var(--ink-900); transform:rotate(-12deg); margin-right:-6px; border-radius:3px;"></div>' +
+                     '        <div style="width:2rem; height:2rem; background:var(--burgundy-600); border:2px solid var(--ink-900); border-radius:999px; display:flex; align-items:center; justify-content:center; z-index:2; color:var(--cream-100); font-weight:700;">♥</div>' +
+                     '        <div class="bg-burgundy-check" style="width:2rem; height:1.5rem; border:2px solid var(--ink-900); transform:rotate(12deg); margin-left:-6px; border-radius:3px;"></div>' +
+                     '      </div>' +
+                     '      <div style="position:absolute; bottom:0.75rem; left:1rem; background:var(--cream-100); border:1px solid var(--ink-900); padding:0.2rem 0.6rem;">' +
+                     '        <span class="font-pixel" style="font-size:0.75rem; font-weight:700;">TO: ' + esc(d.recipientName.toUpperCase()) + '</span>' +
+                     '      </div>' +
+                     '    </div>' +
+                     '    <div class="btn-primary font-pixel retro-btn" style="margin-top:1.5rem; padding:0.6rem 1.5rem; font-size:1.05rem;">CLICK ME :)</div>' +
+                     '  </button>' +
+                     '</div>'
+                   : '<div class="letter-card retro-card-burgundy animate-screen">' +
+                     '  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border-muted);">' +
+                     '    <div style="display:flex; align-items:center; gap:0.75rem;">' + SVG.pie(36) + SVG.coffee(36) + '</div>' +
+                     '    <span class="font-mono-tabular" style="font-size:0.75rem; color:var(--burgundy-600);">birthday keepsake · ' + esc(d.recipientName.toLowerCase()) + '</span>' +
+                     '    <div style="display:flex; align-items:center; gap:0.5rem;">' + SVG.mushroom(32) + SVG.flower(28) + '</div>' +
+                     '  </div>' +
+                        (edit
+                          ? '<div style="display:flex; flex-direction:column; gap:1rem;">' +
+                            '  <div><label style="display:block; font-size:0.75rem; font-weight:600; color:var(--ink-500); margin-bottom:0.25rem;">Salutation</label>' +
+                            '  <input id="letter-salutation-in" class="field-input font-pixel" style="font-size:1.25rem;" value="' + esc(d.letterSalutation) + '" /></div>' +
+                            '  <div><label style="display:block; font-size:0.75rem; font-weight:600; color:var(--ink-500); margin-bottom:0.25rem;">Birthday Message</label>' +
+                            '  <textarea id="letter-body-in" class="field-textarea" rows="8">' + esc(d.letterBody) + '</textarea></div>' +
+                            '  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">' +
+                            '    <div><label style="display:block; font-size:0.75rem; font-weight:600; color:var(--ink-500); margin-bottom:0.25rem;">Sign-off</label>' +
+                            '    <input id="letter-signoff-in" class="field-input" value="' + esc(d.letterSignOff) + '" /></div>' +
+                            '    <div><label style="display:block; font-size:0.75rem; font-weight:600; color:var(--ink-500); margin-bottom:0.25rem;">Your Name</label>' +
+                            '    <input id="letter-sender-in" class="field-input" value="' + esc(d.senderName) + '" /></div>' +
+                            '  </div>' +
+                            '</div>'
+                          : '<div style="max-width:40rem; margin:0 auto; padding:0.5rem 0;">' +
+                            '  <h2 class="font-pixel" style="margin:0 0 1.25rem; font-size:1.75rem; font-weight:700; color:var(--burgundy-600);">' + esc(d.letterSalutation) + '</h2>' +
+                            '  <div style="font-size:1rem; line-height:1.7; color:var(--ink-900); white-space:pre-line;">' + esc(d.letterBody) + '</div>' +
+                            '  <div style="margin-top:2rem; padding-top:1rem; border-top:1px solid var(--cream-200); display:flex; align-items:flex-end; justify-content:space-between;">' +
+                            '    <div>' +
+                            '      <p style="margin:0; font-size:0.875rem; color:var(--ink-500);">' + esc(d.letterSignOff) + '</p>' +
+                            '      <p class="font-pixel" style="margin:0.25rem 0 0; font-size:1.5rem; font-weight:700;">' + esc(d.senderName) + '</p>' +
+                            '    </div>' +
+                                 SVG.pie(40) +
+                            '  </div>' +
+                            '</div>') +
+                     '</div>') +
+            '  </div>' +
+            '</section>'
+          );
+        }
+
+        function renderMusic() {
+          const d = state.giftData;
+          const edit = state.musicEdit;
+          const track = d.tracks[state.activeTrackIndex] || d.tracks[0];
+          const pct = Math.max(4, Math.round(state.trackProgress * 100));
+
+          return (
+            '<section class="container-lg animate-screen">' +
+            '  <div class="card-shell retro-card">' +
+            '    <div class="sub-topbar">' +
+            '      <button type="button" class="btn-secondary font-pixel retro-btn" data-back-hub>' + SVG.icon('arrowLeft') + ' Back</button>' +
+            '      <button type="button" id="toggle-music-edit" style="display:none;" data-admin-only class="' + (edit ? 'btn-primary' : 'btn-secondary') + ' font-pixel retro-btn">' +
+                     (edit ? SVG.icon('check') + ' Done Editing' : SVG.icon('edit') + ' Edit Playlist') +
+            '      </button>' +
+            '    </div>' +
+            '    <div style="margin:2rem auto; text-align:center; max-width:42rem;">' +
+            '      <div style="display:inline-flex; align-items:center; justify-content:center; gap:0.75rem; flex-wrap:wrap;">' +
+                     SVG.cherries(28) +
+                     (edit
+                       ? '<input id="music-header-in" class="field-input font-pixel" style="width:auto; min-width:260px; font-size:1.5rem; font-weight:700; text-align:center;" value="' + esc(d.musicHeader) + '" />'
+                       : '<h1 class="font-pixel" style="margin:0; font-size:clamp(1.5rem,3.5vw,2.25rem); font-weight:700;">' + esc(d.musicHeader) + '</h1>') +
+                     SVG.strawberry(28) +
+            '      </div>' +
+            '      <p style="margin:0.5rem 0 0; font-size:0.95rem; color:var(--ink-700);">' + esc(d.musicSubtext) + '</p>' +
+            '    </div>' +
+            '    <div class="music-layout">' +
+            '      <div class="turntable-outer bg-kraft-paper retro-card-burgundy">' +
+            '        <div class="turntable-inner">' +
+            '          <div class="vinyl-stage">' +
+            '            <div class="vinyl-disc ' + (state.isPlaying ? 'vinyl-spinning' : '') + '">' +
+            '              <div class="vinyl-groove-1"></div>' +
+            '              <div class="vinyl-groove-2"></div>' +
+            '              <div class="vinyl-label">' +
+            '                <span class="font-pixel" style="font-size:10px; color:var(--cream-100); line-height:1.1; overflow:hidden;">' + esc(track ? track.title : '') + '</span>' +
+            '                <div style="width:0.75rem; height:0.75rem; border-radius:999px; background:var(--cream-100); border:1px solid var(--ink-900); margin-top:4px;"></div>' +
+            '              </div>' +
+            '            </div>' +
+            '            <div class="tonearm ' + (state.isPlaying ? 'playing' : '') + '">' +
+            '              <div style="width:1.5rem; height:1.5rem; border-radius:999px; background:var(--kraft-200); border:2px solid var(--ink-900); margin-left:auto;"></div>' +
+            '              <div style="width:6px; height:6rem; background:var(--ink-900); margin-left:auto; margin-right:10px; margin-top:-4px;"></div>' +
+            '              <div style="width:1rem; height:0.75rem; background:var(--burgundy-600); border:1px solid var(--ink-900); margin-left:auto; margin-right:6px;"></div>' +
+            '            </div>' +
+            '          </div>' +
+            '          <div style="margin-top:1.25rem; padding-top:1rem; border-top:2px solid var(--ink-900); text-align:center;">' +
+            '            <p class="font-pixel" style="margin:0; font-size:1.25rem; font-weight:700;">' + esc(track ? track.title : '') + '</p>' +
+            '            <p style="margin:0.2rem 0 0; font-size:0.75rem; color:var(--ink-500);">' + esc(track ? track.artist : '') + ' · ' + (track && track.audioUrl ? 'Custom Audio' : 'Music Box Preview') + '</p>' +
+            '            <div style="margin-top:0.75rem; width:100%; height:10px; background:var(--cream-200); border:1px solid var(--ink-900); overflow:hidden;">' +
+            '              <div id="player-progress-fill" style="height:100%; background:var(--burgundy-600); width:' + pct + '%; transition:width 200ms ease;"></div>' +
+            '            </div>' +
+            '            <div style="margin-top:1rem; display:flex; align-items:center; justify-content:center; gap:0.75rem;">' +
+            '              <button type="button" id="track-prev-btn" class="btn-secondary retro-btn" style="width:2.5rem; height:2.5rem; padding:0;" aria-label="Previous song">' + SVG.icon('prev') + '</button>' +
+            '              <button type="button" id="track-play-btn" class="btn-primary font-pixel retro-btn" style="height:2.75rem; padding:0 1.4rem; font-size:1rem;">' +
+                             (state.isPlaying ? SVG.icon('pause') + ' Pause' : SVG.icon('play') + ' Play') +
+            '              </button>' +
+            '              <button type="button" id="track-next-btn" class="btn-secondary retro-btn" style="width:2.5rem; height:2.5rem; padding:0;" aria-label="Next song">' + SVG.icon('next') + '</button>' +
+            '            </div>' +
+            '          </div>' +
+            '        </div>' +
+            '      </div>' +
+            '      <div style="display:flex; flex-direction:column; gap:1rem;">' +
+            d.tracks
+              .map(function (t, idx) {
+                const isCur = idx === state.activeTrackIndex;
+                return (
+                  '<div class="track-item ' + (isCur ? 'active' : '') + '">' +
+                  (edit
+                    ? '<div style="display:flex; flex-direction:column; gap:0.65rem;">' +
+                      '  <div style="display:grid; grid-template-columns:2fr 2fr 1fr; gap:0.5rem;">' +
+                      '    <input type="text" class="field-input-sm" data-trk-id="' + t.id + '" data-trk-field="title" value="' + esc(t.title) + '" placeholder="Song title" />' +
+                      '    <input type="text" class="field-input-sm" data-trk-id="' + t.id + '" data-trk-field="artist" value="' + esc(t.artist) + '" placeholder="Artist" />' +
+                      '    <input type="text" class="field-input-sm font-mono-tabular" data-trk-id="' + t.id + '" data-trk-field="duration" value="' + esc(t.duration) + '" placeholder="3:15" />' +
+                      '  </div>' +
+                      '  <textarea rows="2" class="field-input-sm" data-trk-id="' + t.id + '" data-trk-field="note" placeholder="Why this song reminds me of you...">' + esc(t.note) + '</textarea>' +
+                      '  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">' +
+                      '    <label style="display:inline-flex; align-items:center; gap:0.35rem; background:#e6efe2; border:1px solid var(--ink-900); padding:0.35rem 0.65rem; font-size:0.75rem; font-weight:600; cursor:pointer;">' +
+                             SVG.icon('upload') + ' Upload MP3/Audio' +
+                      '      <input type="file" accept="audio/*" style="display:none;" data-trk-upload="' + t.id + '" />' +
+                      '    </label>' +
+                      '    <input type="url" class="field-input-sm" style="flex:1; min-width:150px;" data-trk-id="' + t.id + '" data-trk-field="externalLink" value="' + esc(t.externalLink || '') + '" placeholder="Optional Spotify/YouTube link..." />' +
+                           (d.tracks.length > 1
+                             ? '<button type="button" data-trk-delete="' + t.id + '" aria-label="Remove song" style="padding:0.35rem; border:1px solid var(--ink-900); background:var(--cream-50); color:var(--burgundy-600); cursor:pointer;">' + SVG.icon('trash') + '</button>'
+                             : '') +
+                      '  </div>' +
+                      '</div>'
+                    : '<div style="display:flex; align-items:flex-start; gap:1rem;">' +
+                      '  <button type="button" data-trk-select="' + idx + '" aria-label="Play ' + esc(t.title) + '" style="width:2.5rem; height:2.5rem; flex-shrink:0; border:2px solid var(--ink-900); display:flex; align-items:center; justify-content:center; cursor:pointer; background:' + (isCur && state.isPlaying ? 'var(--burgundy-600)' : 'var(--cream-100)') + '; color:' + (isCur && state.isPlaying ? 'var(--cream-100)' : 'var(--ink-900)') + ';">' +
+                           (isCur && state.isPlaying ? SVG.icon('pause') : SVG.icon('play')) +
+                      '  </button>' +
+                      '  <div style="flex:1; min-width:0;">' +
+                      '    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:0.5rem;">' +
+                      '      <button type="button" data-trk-select="' + idx + '" class="font-pixel" style="background:none; border:none; padding:0; text-align:left; font-size:1.25rem; font-weight:700; color:var(--ink-900); cursor:pointer;">' + String(idx + 1).padStart(2, '0') + '. ' + esc(t.title) + '</button>' +
+                      '      <span class="font-mono-tabular" style="font-size:0.75rem; color:var(--ink-500); flex-shrink:0;">' + esc(t.duration) + '</span>' +
+                      '    </div>' +
+                      '    <p style="margin:0.15rem 0 0; font-size:0.75rem; font-weight:600; color:var(--burgundy-600);">' + esc(t.artist) + '</p>' +
+                      '    <p style="margin:0.45rem 0 0; font-size:0.875rem; color:var(--ink-700); line-height:1.55;">“' + esc(t.note) + '”</p>' +
+                           (t.externalLink
+                             ? '<a href="' + esc(t.externalLink) + '" target="_blank" rel="noreferrer" style="margin-top:0.45rem; display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:600; color:var(--ink-900);">Listen full track ' + SVG.icon('external') + '</a>'
+                             : '') +
+                      '  </div>' +
+                      '</div>') +
+                  '</div>'
+                );
+              })
+              .join('') +
+            '        <div style="padding-top:0.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">' +
+            '          <button type="button" id="add-track-btn" style="display:none;" data-admin-only class="btn-kraft font-pixel retro-btn">' + SVG.icon('plus') + ' Add Song</button>' +
+            '          <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; color:var(--ink-500);">' + SVG.flower(20) + '<span>Side A · ' + d.tracks.length + ' tracks</span></div>' +
+            '        </div>' +
+            '      </div>' +
+            '    </div>' +
+            '  </div>' +
+            '</section>'
+          );
+        }
+
+        function renderModals() {
+          const root = document.getElementById('modal-root');
+          if (state.lightboxId) {
+            const item = state.giftData.mementos.find(function (m) {
+              return m.id === state.lightboxId;
+            });
+            if (item) {
+              root.innerHTML =
+                '<div id="lightbox-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">' +
+                '  <div class="modal-panel retro-card" style="background:var(--cream-50); overflow:visible;" onclick="event.stopPropagation()">' +
+                '    <button type="button" id="close-lightbox-btn" aria-label="Close photo" style="position:absolute; top:-0.75rem; right:-0.75rem; width:2.25rem; height:2.25rem; background:var(--burgundy-600); color:var(--cream-100); border:2px solid var(--ink-900); display:flex; align-items:center; justify-content:center; cursor:pointer;">' + SVG.icon('x') + '</button>' +
+                '    <div class="polaroid-frame">' +
+                       (item.imageUrl ? '<img src="' + esc(item.imageUrl) + '" alt="' + esc(item.title) + '" />' : SVG.polaroidScene(item.presetScene)) +
+                '    </div>' +
+                '    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:1rem;">' +
+                '      <h3 class="font-pixel" style="margin:0; font-size:1.5rem; font-weight:700;">' + esc(item.title) + '</h3>' +
+                '      <span class="font-mono-tabular" style="font-size:0.75rem; color:var(--burgundy-600);">' + esc(item.date) + '</span>' +
+                '    </div>' +
+                '    <p style="margin:0.5rem 0 0; font-size:0.95rem; color:var(--ink-700); line-height:1.6;">' + esc(item.caption) + '</p>' +
+                '  </div>' +
+                '</div>';
+              document.getElementById('lightbox-backdrop').onclick = function () {
+                state.lightboxId = null;
+                renderModals();
+              };
+              document.getElementById('close-lightbox-btn').onclick = function () {
+                state.lightboxId = null;
+                renderModals();
+              };
+              return;
+            }
+          }
+
+          if (state.customizeOpen) {
+            const d = state.giftData;
+            root.innerHTML =
+              '<div id="customize-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">' +
+              '  <div class="modal-panel retro-card" onclick="event.stopPropagation()">' +
+              '    <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:1rem; border-bottom:2px solid var(--ink-900);">' +
+              '      <h2 class="font-pixel" style="margin:0; font-size:1.5rem; font-weight:700;">Customize Gift Details</h2>' +
+              '      <button type="button" id="close-customize-btn" class="btn-secondary" style="width:2.25rem; height:2.25rem; padding:0;" aria-label="Close customize panel">' + SVG.icon('x') + '</button>' +
+              '    </div>' +
+              '    <p style="margin:1rem 0 0; font-size:0.85rem; color:var(--ink-500);">All changes save automatically in your browser. You can also edit photos, captions, letter text, and songs inside each gift screen.</p>' +
+              '    <div style="margin-top:1.25rem; display:flex; flex-direction:column; gap:1rem;">' +
+              '      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">' +
+              '        <div><label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">Recipient Name</label>' +
+              '        <input id="cust-recipient" class="field-input" value="' + esc(d.recipientName) + '" /></div>' +
+              '        <div><label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">From (Your Name)</label>' +
+              '        <input id="cust-sender" class="field-input" value="' + esc(d.senderName) + '" /></div>' +
+              '      </div>' +
+              '      <div><label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">Gift Box Greeting Subtext</label>' +
+              '      <input id="cust-landing-sub" class="field-input" value="' + esc(d.landingSubtext) + '" /></div>' +
+              '      <div><label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">Picnic Hub Subtext</label>' +
+              '      <input id="cust-hub-sub" class="field-input" value="' + esc(d.hubSubtext) + '" /></div>' +
+              '      <div><label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">Playlist Subtitle</label>' +
+              '      <input id="cust-music-sub" class="field-input" value="' + esc(d.musicSubtext) + '" /></div>' +
+              '    </div>' +
+              '    <div style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border-muted); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">' +
+              '      <div style="display:flex; gap:0.5rem;">' +
+              '        <button type="button" id="cust-export-btn" class="btn-secondary font-pixel retro-btn" style="font-size:0.75rem;">' + SVG.icon('download') + ' Export JSON</button>' +
+              '        <button type="button" id="cust-reset-btn" class="btn-secondary font-pixel retro-btn" style="font-size:0.75rem; color:var(--burgundy-600);">' + SVG.icon('reset') + ' Reset Defaults</button>' +
+              '      </div>' +
+              '      <button type="button" id="cust-save-btn" class="btn-primary font-pixel retro-btn">Save & Close</button>' +
+              '    </div>' +
+              '  </div>' +
+              '</div>';
+
+            document.getElementById('customize-backdrop').onclick = closeCustomize;
+            document.getElementById('close-customize-btn').onclick = closeCustomize;
+            document.getElementById('cust-save-btn').onclick = closeCustomize;
+            document.getElementById('cust-recipient').oninput = function (e) {
+              state.giftData.recipientName = e.target.value;
+              saveData();
+            };
+            document.getElementById('cust-sender').oninput = function (e) {
+              state.giftData.senderName = e.target.value;
+              saveData();
+            };
+            document.getElementById('cust-landing-sub').oninput = function (e) {
+              state.giftData.landingSubtext = e.target.value;
+              saveData();
+            };
+            document.getElementById('cust-hub-sub').oninput = function (e) {
+              state.giftData.hubSubtext = e.target.value;
+              saveData();
+            };
+            document.getElementById('cust-music-sub').oninput = function (e) {
+              state.giftData.musicSubtext = e.target.value;
+              saveData();
+            };
+            document.getElementById('cust-export-btn').onclick = function () {
+              const blob = new Blob([JSON.stringify(state.giftData, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'birthday-gift-' + state.giftData.recipientName.toLowerCase().replace(/\s+/g, '-') + '.json';
+              a.click();
+              URL.revokeObjectURL(url);
+            };
+            document.getElementById('cust-reset-btn').onclick = function () {
+              state.giftData = cloneDefaults();
+              try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+              state.customizeOpen = false;
+              render();
+            };
+            return;
+          }
+
+          root.innerHTML = '';
+        }
+
+        function closeCustomize() {
+          state.customizeOpen = false;
+          render();
+        }
+
+        /* ================= Main Render & Event Wiring ================= */
+        function render() {
+          // Update nav active states
+          document.querySelectorAll('[data-nav]').forEach(function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-nav') === state.screen);
+          });
+
+          // Footer credit & chime button
+          document.getElementById('footer-credit').textContent =
+            'Packed with love for ' + state.giftData.recipientName + ' · From ' + state.giftData.senderName;
+
+          const chimeBtn = document.getElementById('chime-toggle-btn');
+          chimeBtn.setAttribute('aria-pressed', String(state.chimeEnabled));
+          chimeBtn.innerHTML =
+            (state.chimeEnabled ? SVG.icon('volumeOn') : SVG.icon('volumeOff')) +
+            (state.chimeEnabled ? ' Chime: On' : ' Chime: Off');
+
+          // Render active screen
+          const stage = document.getElementById('app-stage');
+          if (state.screen === 'landing') stage.innerHTML = renderLanding();
+          else if (state.screen === 'hub') stage.innerHTML = renderHub();
+          else if (state.screen === 'mementos') stage.innerHTML = renderMementos();
+          else if (state.screen === 'message') stage.innerHTML = renderMessage();
+          else if (state.screen === 'music') stage.innerHTML = renderMusic();
+
+          const adminBox = document.getElementById('admin-controls');
+          if (adminBox) adminBox.style.display = isAdmin ? 'flex' : 'none';
+          document.querySelectorAll('[data-admin-only]').forEach(function (el) {
+            el.style.display = isAdmin ? 'inline-flex' : 'none';
+          });
+
+          bindStageEvents();
+          renderModals();
+        }
+
+        function bindStageEvents() {
+          // Landing box open
+          const openGiftBtn = document.getElementById('open-gift-box-btn');
+          if (openGiftBtn) {
+            openGiftBtn.onclick = function () {
+              if (openGiftBtn.classList.contains('gift-opening')) return;
+              openGiftBtn.classList.add('gift-opening');
+              playChime('open');
+              setTimeout(function () {
+                state.screen = 'hub';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                render();
+              }, 500);
+            };
+          }
+
+          // Hub gift cards
+          document.querySelectorAll('[data-open-gift]').forEach(function (btn) {
+            btn.onclick = function () {
+              goTo(btn.getAttribute('data-open-gift'), 'card');
+            };
+          });
+
+          const rewrapBtn = document.getElementById('rewrap-gift-btn');
+          if (rewrapBtn) {
+            rewrapBtn.onclick = function () {
+              goTo('landing', 'click');
+            };
+          }
+
+          // Back to hub buttons
+          document.querySelectorAll('[data-back-hub]').forEach(function (btn) {
+            btn.onclick = function () {
+              goTo('hub', 'click');
+            };
+          });
+
+          // Mementos handlers
+          const memEditBtn = document.getElementById('toggle-mementos-edit');
+          if (memEditBtn) {
+            memEditBtn.onclick = function () {
+              state.mementosEdit = !state.mementosEdit;
+              render();
+            };
+          }
+
+          const memIntroIn = document.getElementById('mementos-intro-input');
+          if (memIntroIn) {
+            memIntroIn.oninput = function (e) {
+              state.giftData.mementosIntro = e.target.value;
+              saveData();
+            };
+          }
+
+          document.querySelectorAll('[data-mem-id]').forEach(function (el) {
+            el.oninput = function (e) {
+              const id = el.getAttribute('data-mem-id');
+              const field = el.getAttribute('data-mem-field');
+              const item = state.giftData.mementos.find(function (m) { return m.id === id; });
+              if (item) {
+                item[field] = e.target.value;
+                saveData();
+              }
+            };
+          });
+
+          document.querySelectorAll('[data-mem-upload]').forEach(function (el) {
+            el.onchange = function (e) {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const id = el.getAttribute('data-mem-upload');
+              const reader = new FileReader();
+              reader.onload = function () {
+                const item = state.giftData.mementos.find(function (m) { return m.id === id; });
+                if (item && typeof reader.result === 'string') {
+                  item.imageUrl = reader.result;
+                  saveData();
+                  render();
+                }
+              };
+              reader.readAsDataURL(file);
+            };
+          });
+
+          document.querySelectorAll('[data-mem-delete]').forEach(function (btn) {
+            btn.onclick = function () {
+              if (state.giftData.mementos.length <= 1) return;
+              const id = btn.getAttribute('data-mem-delete');
+              state.giftData.mementos = state.giftData.mementos.filter(function (m) { return m.id !== id; });
+              saveData();
+              render();
+            };
+          });
+
+          const addMemBtn = document.getElementById('add-memento-btn');
+          if (addMemBtn) {
+            addMemBtn.onclick = function () {
+              const scenes = ['picnic', 'cafe', 'sunset', 'garden'];
+              const n = state.giftData.mementos.length;
+              state.giftData.mementos.push({
+                id: 'mem-' + Date.now(),
+                title: 'New Polaroid Memory',
+                date: 'Today',
+                caption: 'Write a little memory about this moment here.',
+                imageUrl: '',
+                presetScene: scenes[n % scenes.length],
+                rotation: n % 2 === 0 ? -1.5 : 1.5,
+              });
+              state.mementosEdit = true;
+              saveData();
+              render();
+            };
+          }
+
+          document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+            el.onclick = function () {
+              state.lightboxId = el.getAttribute('data-lightbox');
+              renderModals();
+            };
+          });
+
+          // Message handlers
+          const openEnvBtn = document.getElementById('open-envelope-btn');
+          if (openEnvBtn) {
+            openEnvBtn.onclick = function () {
+              playChime('envelope');
+              state.envelopeOpen = true;
+              render();
+            };
+          }
+
+          const sealEnvBtn = document.getElementById('seal-envelope-btn');
+          if (sealEnvBtn) {
+            sealEnvBtn.onclick = function () {
+              state.letterEdit = false;
+              state.envelopeOpen = false;
+              render();
+            };
+          }
+
+          const letterEditBtn = document.getElementById('toggle-letter-edit');
+          if (letterEditBtn) {
+            letterEditBtn.onclick = function () {
+              state.letterEdit = !state.letterEdit;
+              render();
+            };
+          }
+
+          const bindInput = function (id, key) {
+            const el = document.getElementById(id);
+            if (el) {
+              el.oninput = function (e) {
+                state.giftData[key] = e.target.value;
+                saveData();
+              };
+            }
+          };
+          bindInput('letter-salutation-in', 'letterSalutation');
+          bindInput('letter-body-in', 'letterBody');
+          bindInput('letter-signoff-in', 'letterSignOff');
+          bindInput('letter-sender-in', 'senderName');
+
+          // Music handlers
+          const musicEditBtn = document.getElementById('toggle-music-edit');
+          if (musicEditBtn) {
+            musicEditBtn.onclick = function () {
+              state.musicEdit = !state.musicEdit;
+              render();
+            };
+          }
+
+          bindInput('music-header-in', 'musicHeader');
+
+          const playBtn = document.getElementById('track-play-btn');
+          if (playBtn) {
+            playBtn.onclick = function () {
+              state.isPlaying = !state.isPlaying;
+              syncMusicPlayback();
+              render();
+            };
+          }
+
+          const prevBtn = document.getElementById('track-prev-btn');
+          if (prevBtn) {
+            prevBtn.onclick = function () {
+              const len = state.giftData.tracks.length;
+              state.activeTrackIndex = (state.activeTrackIndex - 1 + len) % len;
+              state.trackProgress = 0;
+              state.isPlaying = true;
+              syncMusicPlayback();
+              render();
+            };
+          }
+
+          const nextBtn = document.getElementById('track-next-btn');
+          if (nextBtn) {
+            nextBtn.onclick = function () {
+              const len = state.giftData.tracks.length;
+              state.activeTrackIndex = (state.activeTrackIndex + 1) % len;
+              state.trackProgress = 0;
+              state.isPlaying = true;
+              syncMusicPlayback();
+              render();
+            };
+          }
+
+          document.querySelectorAll('[data-trk-select]').forEach(function (btn) {
+            btn.onclick = function () {
+              const idx = Number(btn.getAttribute('data-trk-select'));
+              if (idx === state.activeTrackIndex) {
+                state.isPlaying = !state.isPlaying;
+              } else {
+                state.activeTrackIndex = idx;
+                state.trackProgress = 0;
+                state.isPlaying = true;
+              }
+              syncMusicPlayback();
+              render();
+            };
+          });
+
+          document.querySelectorAll('[data-trk-id]').forEach(function (el) {
+            el.oninput = function (e) {
+              const id = el.getAttribute('data-trk-id');
+              const field = el.getAttribute('data-trk-field');
+              const t = state.giftData.tracks.find(function (tr) { return tr.id === id; });
+              if (t) {
+                t[field] = e.target.value;
+                saveData();
+              }
+            };
+          });
+
+          document.querySelectorAll('[data-trk-upload]').forEach(function (el) {
+            el.onchange = function (e) {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const id = el.getAttribute('data-trk-upload');
+              const reader = new FileReader();
+              reader.onload = function () {
+                const t = state.giftData.tracks.find(function (tr) { return tr.id === id; });
+                if (t && typeof reader.result === 'string') {
+                  t.audioUrl = reader.result;
+                  saveData();
+                  render();
+                }
+              };
+              reader.readAsDataURL(file);
+            };
+          });
+
+          document.querySelectorAll('[data-trk-delete]').forEach(function (btn) {
+            btn.onclick = function () {
+              if (state.giftData.tracks.length <= 1) return;
+              const id = btn.getAttribute('data-trk-delete');
+              state.giftData.tracks = state.giftData.tracks.filter(function (tr) { return tr.id !== id; });
+              if (state.activeTrackIndex >= state.giftData.tracks.length) {
+                state.activeTrackIndex = 0;
+              }
+              saveData();
+              render();
+            };
+          });
+
+          const addTrkBtn = document.getElementById('add-track-btn');
+          if (addTrkBtn) {
+            addTrkBtn.onclick = function () {
+              state.giftData.tracks.push({
+                id: 'trk-' + Date.now(),
+                title: 'New Keepsake Song',
+                artist: 'Favorite Artist',
+                duration: '3:00',
+                note: 'Write why this song reminds you of them.',
+                audioUrl: '',
+                externalLink: '',
+                synthPreset: state.giftData.tracks.length % 4,
+              });
+              state.musicEdit = true;
+              saveData();
+              render();
+            };
+          }
+        }
+
+        /* ================= Static Shell Event Wiring ================= */
+        document.getElementById('brand-home-btn').onclick = function () {
+          goTo('landing', 'click');
+        };
+
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.onclick = function () {
+            const target = btn.getAttribute('data-nav');
+            goTo(target, target === 'hub' ? 'card' : 'click');
+          };
+        });
+
+        document.getElementById('open-customize-btn').onclick = function () {
+          playChime('click');
+          state.customizeOpen = true;
+          renderModals();
+        };
+
+        document.getElementById('export-html-btn').onclick = function () {
+          playChime('open');
+          let docHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+          const startMarker = '/*__DEFAULT_GIFT_DATA_START__*/';
+          const endMarker = '/*__DEFAULT_GIFT_DATA_END__*/';
+          const sIdx = docHtml.indexOf(startMarker);
+          const eIdx = docHtml.indexOf(endMarker);
+          if (sIdx !== -1 && eIdx !== -1) {
+            docHtml =
+              docHtml.slice(0, sIdx + startMarker.length) +
+              ' ' + JSON.stringify(state.giftData, null, 2) + ' ' +
+              docHtml.slice(eIdx);
+          }
+          // Reset transient UI state in exported HTML
+          docHtml = docHtml.replace(/id="admin-controls" style="[^"]*"/, 'id="admin-controls" style="display:none; gap:0.5rem; align-items:center;"');
+          docHtml = docHtml.replace(/<div id="modal-root">[\s\S]*?<\/div>/, '<div id="modal-root"></div>');
+          const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        // Secret unlock: tap footer credit 4 times on any device to toggle Maha's edit mode
+        let footerTaps = 0;
+        let footerTapTimer = null;
+        document.getElementById('footer-credit').onclick = function () {
+          footerTaps += 1;
+          clearTimeout(footerTapTimer);
+          footerTapTimer = setTimeout(function () { footerTaps = 0; }, 1200);
+          if (footerTaps >= 4) {
+            footerTaps = 0;
+            isAdmin = !isAdmin;
+            try { localStorage.setItem(ADMIN_KEY, String(isAdmin)); } catch (e) {}
+            playChime('open');
+            render();
+          }
+        };
+
+        document.getElementById('chime-toggle-btn').onclick = function () {
+          state.chimeEnabled = !state.chimeEnabled;
+          try { localStorage.setItem(CHIME_KEY, String(state.chimeEnabled)); } catch (e) {}
+          if (state.chimeEnabled) playChime('click');
+          render();
+        };
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            if (state.lightboxId) {
+              state.lightboxId = null;
+              renderModals();
+            } else if (state.customizeOpen) {
+              closeCustomize();
+            }
+          }
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
+```
